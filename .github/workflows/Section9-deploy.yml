@@ -12,7 +12,9 @@ jobs:
       - name: Load & cache dependencies
         uses: ./.github/workflows/actions/cached-deps # Since the actions is loaded in this repo, this is a path. If it were in a different repo this would be the repo name and path. Relative to root (not this file).
       - name: Lint code
-        run: npm run lint
+        run: |
+          cd "Section8 - StartingProject"
+          npm run lint
   test:
     runs-on: ubuntu-latest
     steps:
