@@ -55,10 +55,12 @@ jobs:
       - name: Install dependencies
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          cd "Section8 - StartingProject" npm ci
+          cd "Section8 - StartingProject"
+          npm ci
       - name: Build website
         run: |
-          cd "Section8 - StartingProject" npm run build
+          cd "Section8 - StartingProject"
+          npm run build
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
