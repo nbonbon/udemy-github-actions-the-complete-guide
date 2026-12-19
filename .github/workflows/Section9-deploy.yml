@@ -20,17 +20,8 @@ jobs:
     steps:
       - name: Get code
         uses: actions/checkout@v3
-      - name: Cache dependencies
-        id: cache
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
-      - name: Install dependencies
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: |
-          cd "04 Practice Project (Start)"
-          npm ci
+      - name: Load & cache dependencies
+        uses: ./.github/workflows/actions/cached-deps
       - name: Test code
         id: run-tests
         run: |
@@ -48,17 +39,8 @@ jobs:
     steps:
       - name: Get code
         uses: actions/checkout@v3
-      - name: Cache dependencies
-        id: cache
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
-      - name: Install dependencies
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: |
-          cd "04 Practice Project (Start)"
-          npm ci
+      - name: Load & cache dependencies
+        uses: ./.github/workflows/actions/cached-deps
       - name: Build website
         run: |
           cd "04 Practice Project (Start)"
