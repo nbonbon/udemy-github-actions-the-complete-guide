@@ -13,7 +13,7 @@ jobs:
         uses: ./.github/workflows/actions/cached-deps # Since the actions is loaded in this repo, this is a path. If it were in a different repo this would be the repo name and path. Relative to root (not this file).
       - name: Lint code
         run: |
-          cd "Section8 - StartingProject"
+          cd "04 Practice Project (Start)"
           npm run lint
   test:
     runs-on: ubuntu-latest
@@ -29,12 +29,12 @@ jobs:
       - name: Install dependencies
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          cd "Section8 - StartingProject"
+          cd "04 Practice Project (Start)"
           npm ci
       - name: Test code
         id: run-tests
         run: |
-          cd "Section8 - StartingProject"
+          cd "04 Practice Project (Start)"
           npm run test
       - name: Upload test report
         if: failure() && steps.run-tests.outcome == 'failure'
@@ -57,11 +57,11 @@ jobs:
       - name: Install dependencies
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          cd "Section8 - StartingProject"
+          cd "04 Practice Project (Start)"
           npm ci
       - name: Build website
         run: |
-          cd "Section8 - StartingProject"
+          cd "04 Practice Project (Start)"
           npm run build
       - name: Upload artifacts
         uses: actions/upload-artifact@v7

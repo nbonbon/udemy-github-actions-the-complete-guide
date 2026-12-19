@@ -13,6 +13,6 @@ runs:
       - name: Install dependencies
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          cd "Section8 - StartingProject"
+          cd "04 Practice Project (Start)"
           npm ci --verbose
         shell: bash
