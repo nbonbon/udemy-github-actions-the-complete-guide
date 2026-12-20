@@ -69,6 +69,7 @@ jobs:
       - name: Output contents
         run: ls
       - name: Deploy site
+        id: deploy-site
         uses: ./.github/workflows/actions/deploy-s3-javascript
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }} # Add via the respoitory settings > security
@@ -76,3 +77,6 @@ jobs:
         with:
           bucket: gha-custom-action-demo
           dist-folder: ./dist
+      - name: Output information
+        run: |
+          echo "Live URL: ${{ steps.deploy-site.outputs.website-url }}"
