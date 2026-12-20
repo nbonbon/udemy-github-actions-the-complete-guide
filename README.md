@@ -56,3 +56,4 @@ NOTE: By Default jobs run in parallel and on different runners
   - Now can install depedencies needed in the scripts
   - `npm install @actions/core @actions/github @actions/exec`
   - node_modules must be committed because a custom actions must contain all it's dependencies and won't pull them down
+  - Runner errors were thrown with using common JS import styles in main.js. Switched to ES modules
