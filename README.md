@@ -51,3 +51,7 @@ NOTE: By Default jobs run in parallel and on different runners
   - Composite
     - Combine multple workflow steps into one single actions
     - Allows for reusing share steps
+- Javascript actions
+  - Run `npm init -y` inside the `.github\workflows\actions\deploy-s3-javascript` dir
+  - Now can install depedencies needed in the scripts
+  - `npm install @actions/core @actions/github @actions/exec`

@@ -1,0 +1,77 @@
+name: Section 9 - Custom JS Action
+on:
+  push:
+    branches:
+      - main
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Load & cache dependencies
+        id: cache-deps
+        uses: ./.github/workflows/actions/cached-deps # Since the actions is loaded in this repo, this is a path. If it were in a different repo this would be the repo name and path. Relative to root (not this file).
+        with:
+          caching: 'false' # Disable caching for linting since we don't need to cache dependencies for this step
+      - name: Output information
+        run: echo "Cache used? ${{ steps.cache-deps.outputs.used-cache }}"
+      - name: Lint code
+        run: |
+          cd "04 Practice Project (Start)"
+          npm run lint
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Load & cache dependencies
+        uses: ./.github/workflows/actions/cached-deps
+      - name: Test code
+        id: run-tests
+        run: |
+          cd "04 Practice Project (Start)"
+          npm run test
+      - name: Upload test report
+        if: failure() && steps.run-tests.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: test.json
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Load & cache dependencies
+        uses: ./.github/workflows/actions/cached-deps
+      - name: Build website
+        run: |
+          cd "04 Practice Project (Start)"
+          npm run build
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist-files
+          path: 04 Practice Project (Start)/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Get build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-files
+          path: ./dist
+      - name: Output contents
+        run: ls
+      - name: Deploy site
+        run: echo "Deploying..."
+  information:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Runs custom action
+        uses: ./.github/workflows/actions/deploy-s3-javascript
