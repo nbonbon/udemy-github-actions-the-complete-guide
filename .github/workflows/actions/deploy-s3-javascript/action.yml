@@ -11,6 +11,10 @@ inputs:
     dist-folder:
       description: 'The folder containing the static website files to deploy.'
       required: true
+outputs:
+    website-url:
+      description: 'The URL of the deployed website.'
+      # no value like composite action
 runs:
     using: 'node24'
     # pre: 'pre.js' # Executes before main
