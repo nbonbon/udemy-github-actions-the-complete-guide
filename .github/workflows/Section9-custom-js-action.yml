@@ -73,5 +73,7 @@ jobs:
   information:
     runs-on: ubuntu-latest
     steps:
+      - name: Get code
+        uses: actions/checkout@v3
       - name: Runs custom action
         uses: ./.github/workflows/actions/deploy-s3-javascript
