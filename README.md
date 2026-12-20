@@ -55,3 +55,4 @@ NOTE: By Default jobs run in parallel and on different runners
   - Run `npm init -y` inside the `.github\workflows\actions\deploy-s3-javascript` dir
   - Now can install depedencies needed in the scripts
   - `npm install @actions/core @actions/github @actions/exec`
+  - node_modules must be committed because a custom actions must contain all it's dependencies and won't pull them down
