@@ -1,4 +1,4 @@
-name: Section 9 - Custom JS Action
+name: Section 9 - Custom Docker Action
 on:
   push:
     branches:
