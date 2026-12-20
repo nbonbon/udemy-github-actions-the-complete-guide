@@ -57,3 +57,6 @@ NOTE: By Default jobs run in parallel and on different runners
   - `npm install @actions/core @actions/github @actions/exec`
   - node_modules must be committed because a custom actions must contain all it's dependencies and won't pull them down
   - Runner errors were thrown with using common JS import styles in main.js. Switched to ES modules
+- Docker Actions
+  - boto3 is the aws package for python
+  - For every input that is specified in action.yml github actions specifies an env var with 'INPUT_<input name in all caps>'

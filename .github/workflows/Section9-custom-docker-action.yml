@@ -1,0 +1,83 @@
+name: Section 9 - Custom JS Action
+on:
+  push:
+    branches:
+      - main
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Load & cache dependencies
+        id: cache-deps
+        uses: ./.github/workflows/actions/cached-deps # Since the actions is loaded in this repo, this is a path. If it were in a different repo this would be the repo name and path. Relative to root (not this file).
+        with:
+          caching: 'false' # Disable caching for linting since we don't need to cache dependencies for this step
+      - name: Output information
+        run: echo "Cache used? ${{ steps.cache-deps.outputs.used-cache }}"
+      - name: Lint code
+        run: |
+          cd "04 Practice Project (Start)"
+          npm run lint
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Load & cache dependencies
+        uses: ./.github/workflows/actions/cached-deps
+      - name: Test code
+        id: run-tests
+        run: |
+          cd "04 Practice Project (Start)"
+          npm run test
+      - name: Upload test report
+        if: failure() && steps.run-tests.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: test.json
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Load & cache dependencies
+        uses: ./.github/workflows/actions/cached-deps
+      - name: Build website
+        run: |
+          cd "04 Practice Project (Start)"
+          npm run build
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist-files
+          path: 04 Practice Project (Start)/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Get build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-files
+          path: ./dist
+      - name: Output contents
+        run: ls
+      - name: Deploy site
+        id: deploy-site
+        uses: ./.github/workflows/actions/deploy-s3-docker
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }} # Add via the respoitory settings > security
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }} # Add via the respoitory settings > security
+        with:
+          bucket: gha-custom-action-demo
+          dist-folder: ./dist
+          # bucket-region: us-east-1
+      - name: Output information
+        run: |
+          echo "Live URL: ${{ steps.deploy-site.outputs.website-url }}"
