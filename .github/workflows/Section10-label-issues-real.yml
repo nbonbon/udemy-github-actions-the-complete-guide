@@ -1,0 +1,23 @@
+name: Section 10 - Label Issues (Permissions Example)
+on:
+  issues:
+    types:
+      - opened
+# permissions: can be added here to add permissions for all jobs
+jobs:
+  assign-label:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # this job needs write permissions to issues. Without this, this workflow has basically all permissions
+    steps:
+      - name: Assign label
+        if: contains(github.event.issue.title, 'bug')
+        run: |
+          curl -X POST \
+          --url https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/labels \
+          -H 'authorization: Bearer ${{ secrets.GITHUB_TOKEN }}' \
+          -H 'content-type: application/json' \
+          -d '{
+              "labels": ["bug"]
+            }' \
+          --fail

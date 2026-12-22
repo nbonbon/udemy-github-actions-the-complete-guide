@@ -60,3 +60,28 @@ NOTE: By Default jobs run in parallel and on different runners
 - Docker Actions
   - boto3 is the aws package for python
   - For every input that is specified in action.yml github actions specifies an env var with 'INPUT_<input name in all caps>'
+
+# Section 10: Security & Permissions
+- So if you are using user generated values like the title of an issue, it's strongly recommended that you first store them in an environment variable, before using those values anywhere in the commands you are executing.
+  - Or use actions
+- See 'using actions securely' image
+- permissions at least limit the scope of what an action can do, so should be considered.
+- secrets.GITHUB_TOKEN is automatically added by github
+  - Only valid while jobs are running
+  - Gets the permissions that are set on the job
+- Github default setting are very permissive
+  - Recommended to change this default to the restricted default
+    - Which basically allow code to be checked out and metadata to be read and that is it, whereas the default everything is read/write
+- By default there is a setting that is enabled that allows GitHub actions to create and approve pull requests
+  - May want to consider disabling this
+- You can limit actiosn
+  - Allow all
+  - Allow only local
+  - Allow by user
+- Third Part Permissions & OpenID Connect
+  - Open ID Connect allows us to dynamically get permissions to do specific things
+  - https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws
+    - Add github as IAM provider in AWS
+    - Assign role to provider in AWS
+    - Create / Define permissions of that role
+    - 
