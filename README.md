@@ -5,6 +5,9 @@
 - Course Videos: https://v2x.udemy.com/course/github-actions-the-complete-guide
 - Github Docs: https://docs.github.com/en/actions/get-started/quickstart
 
+## Structure
+The course videos create new repos for each section or example. I did not want to do that. So I instead have the workflows changing their working directory when needed to run commands against the right sub projects that are contained in their own directories.
+
 # Notes
 
 action - An application that performs a frequently repeated task (typically complex)
@@ -84,4 +87,10 @@ NOTE: By Default jobs run in parallel and on different runners
     - Add github as IAM provider in AWS
     - Assign role to provider in AWS
     - Create / Define permissions of that role
-    - 
+- More On GitHub Actions Security
+  - In addition to the concepts covered in this module, you should absolutely also explore the security guides by GitHub itself:
+    - General overview & important concepts: https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions
+    - More on Secrets: https://docs.github.com/en/actions/security-guides/encrypted-secrets
+    - Using GITHUB_TOKEN: https://docs.github.com/en/actions/security-guides/automatic-token-authentication
+    - Advanced - Preventing Fork Pull Requests Attacks: https://securitylab.github.com/research/github-actions-preventing-pwn-requests/
+    - Security Hardening with OpenID Connect: https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect
